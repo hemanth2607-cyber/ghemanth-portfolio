@@ -593,6 +593,110 @@ html.js [data-reveal="fade"].in > * { transform: none; }
 .footer-top-link { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; color: var(--dk-accent); transition: opacity 0.2s ease; }
 .footer-top-link:hover { opacity: 0.8; }
 
+/* ---------- 2D FX layer (recreated in the style of 21st.dev components) ---------- */
+@property --beam-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+.hero { isolation: isolate; }
+.hero .hero-grid { position: relative; z-index: 2; }
+.hero-fx { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.hero-fx > * { position: absolute; }
+.fx-stars, .fx-meteors { inset: 0; }
+
+/* Aurora Background */
+.fx-aurora { border-radius: 50%; filter: blur(90px); opacity: .55; }
+.fx-aurora.a1 { width: 46vw; height: 46vw; left: -12vw; top: -20vw; background: radial-gradient(circle at 50% 50%, rgba(200,169,126,.55), rgba(200,169,126,0) 65%); animation: aurora-a 19s ease-in-out infinite alternate; }
+.fx-aurora.a2 { width: 42vw; height: 42vw; right: -10vw; top: 2vw; background: radial-gradient(circle at 50% 50%, rgba(158,94,40,.55), rgba(158,94,40,0) 65%); animation: aurora-b 23s ease-in-out infinite alternate; }
+.fx-aurora.a3 { width: 34vw; height: 34vw; left: 32vw; bottom: -24vw; background: radial-gradient(circle at 50% 50%, rgba(104,86,52,.5), rgba(104,86,52,0) 65%); animation: aurora-c 27s ease-in-out infinite alternate; }
+@keyframes aurora-a { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(9vw,7vw,0) scale(1.18); } }
+@keyframes aurora-b { from { transform: translate3d(0,0,0) scale(1.05); } to { transform: translate3d(-8vw,9vw,0) scale(.92); } }
+@keyframes aurora-c { from { transform: translate3d(0,0,0) scale(.95); } to { transform: translate3d(6vw,-7vw,0) scale(1.2); } }
+
+/* Masked moving grid */
+.fx-grid { inset: 0; background-image: linear-gradient(rgba(242,240,235,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(242,240,235,.05) 1px, transparent 1px); background-size: 54px 54px; -webkit-mask-image: radial-gradient(ellipse 80% 74% at 50% 42%, #000 18%, transparent 78%); mask-image: radial-gradient(ellipse 80% 74% at 50% 42%, #000 18%, transparent 78%); animation: grid-pan 26s linear infinite; }
+@keyframes grid-pan { to { background-position: 54px 54px, 54px 54px; } }
+
+/* Sparkles */
+.fx-star { position: absolute; width: var(--s, 2px); height: var(--s, 2px); border-radius: 50%; background: #F2E6D2; opacity: .2; box-shadow: 0 0 6px 1px rgba(200,169,126,.55); animation: star-twinkle var(--d, 3.4s) ease-in-out var(--dl, 0s) infinite alternate; }
+@keyframes star-twinkle { from { opacity: .1; transform: scale(.75); } to { opacity: .95; transform: scale(1.3); } }
+
+/* Meteors */
+.fx-meteor { position: absolute; width: 150px; height: 1px; border-radius: 99px; background: linear-gradient(90deg, rgba(242,240,235,.8), rgba(200,169,126,.35) 42%, transparent); opacity: 0; animation: meteor-fall 7s linear infinite; }
+.fx-meteor::before { content: ''; position: absolute; left: 0; top: -1.5px; width: 3px; height: 3px; border-radius: 50%; background: #F8ECDA; box-shadow: 0 0 10px 2px rgba(200,169,126,.85); }
+@keyframes meteor-fall {
+  0% { transform: translate3d(0,0,0) rotate(32deg); opacity: 0; }
+  6% { opacity: .9; }
+  24% { opacity: 0; }
+  100% { transform: translate3d(-560px, 350px, 0) rotate(32deg); opacity: 0; }
+}
+
+/* Shimmer Text (hero name) */
+.fx-shimmer { background-image: linear-gradient(110deg, var(--dk-text) 0%, var(--dk-text) 42%, #F6DFB8 50%, var(--dk-text) 58%, var(--dk-text) 100%); background-size: 240% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: text-shimmer 7s linear infinite; }
+.fx-shimmer .line-2 { -webkit-text-fill-color: var(--dk-text-2); }
+@keyframes text-shimmer { 0% { background-position: 130% 0; } 100% { background-position: -130% 0; } }
+
+/* Shimmer Button */
+.btn-primary { position: relative; overflow: hidden; }
+.btn-primary::after { content: ''; position: absolute; top: -25%; bottom: -25%; left: -45%; width: 34%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.5), transparent); transform: translateX(0) skewX(-22deg); animation: btn-shine 4.8s ease-in-out infinite; pointer-events: none; }
+@keyframes btn-shine { 0%, 60% { transform: translateX(0) skewX(-22deg); } 100% { transform: translateX(460%) skewX(-22deg); } }
+
+/* Marquee band */
+.fx-marquee { position: relative; overflow: hidden; border-top: 1px solid var(--dk-border); border-bottom: 1px solid var(--dk-border); background: linear-gradient(180deg, rgba(20,20,22,.92), rgba(11,11,12,.92)); padding: clamp(14px, 1.5vw, 22px) 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.fx-marquee-track { display: flex; width: max-content; animation: marquee-left 44s linear infinite; }
+.fx-marquee:hover .fx-marquee-track { animation-play-state: paused; }
+.fx-marquee-group { display: flex; align-items: center; flex: none; gap: clamp(18px, 2.2vw, 38px); padding-right: clamp(18px, 2.2vw, 38px); }
+.fx-mq-item { white-space: nowrap; font-size: clamp(16px, 1.9vw, 30px); font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; color: var(--dk-text); }
+.fx-mq-item.is-outline { color: transparent; -webkit-text-stroke: 1px rgba(242,240,235,.45); }
+.fx-mq-sep { color: var(--dk-accent); font-size: clamp(10px, .9vw, 14px); line-height: 1; }
+@keyframes marquee-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.fx-marquee--alt { border-top: 0; }
+.fx-marquee--alt .fx-marquee-track { animation: marquee-right 40s linear infinite; }
+.fx-marquee--alt .fx-mq-item { font-size: clamp(15px, 1.6vw, 24px); }
+@keyframes marquee-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+/* Spotlight Card */
+.fx-spot { position: relative; overflow: hidden; }
+.fx-spot::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .4s ease; background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 16%, transparent), transparent 68%); z-index: 0; }
+.fx-spot:hover::before { opacity: 1; }
+.fx-spot > * { position: relative; z-index: 1; }
+
+/* Border Beam (contact panel) */
+.fx-beam { position: relative; }
+.fx-beam::after { content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; background: conic-gradient(from var(--beam-angle), transparent 0deg, transparent 230deg, var(--accent) 300deg, #F6E3C1 330deg, transparent 360deg); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; pointer-events: none; animation: beam-spin 7s linear infinite; z-index: 3; }
+@keyframes beam-spin { to { --beam-angle: 360deg; } }
+
+/* Orbiting Circles (contact panel, right side) */
+.contact-orbit { display: none; }
+@media (min-width: 1100px) {
+  .contact-wrap { max-width: calc(100% - 300px); }
+  .contact-orbit { display: block; position: absolute; right: clamp(24px, 4vw, 76px); top: 50%; width: 250px; height: 250px; margin-top: -125px; pointer-events: none; z-index: 1; }
+}
+.orbit-ring { position: absolute; border-radius: 50%; }
+.orbit-ring.r1 { inset: 0; border: 1px solid var(--border); animation: orbit-spin 18s linear infinite; }
+.orbit-ring.r2 { inset: 42px; border: 1px dashed rgba(138,106,59,.45); animation: orbit-spin 26s linear infinite reverse; }
+.orbit-dot { position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(138,106,59,.16); }
+.orbit-ring.r2 .orbit-dot { background: #D9B786; box-shadow: 0 0 0 4px rgba(200,169,126,.22); }
+.orbit-core { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 32% 28%, #E9CFA6, var(--accent) 72%); color: #fff; font-weight: 700; font-size: 18px; letter-spacing: .05em; box-shadow: 0 10px 30px rgba(138,106,59,.35); }
+@keyframes orbit-spin { to { transform: rotate(360deg); } }
+
+/* Dot-matrix decoration on section heads */
+.section-head { position: relative; }
+.head-fx { display: none; }
+@media (min-width: 961px) {
+  .head-fx { display: block; position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: clamp(140px, 16vw, 280px); height: 84px; pointer-events: none; overflow: hidden; background-image: radial-gradient(circle, rgba(200,169,126,.65) 1.2px, transparent 1.8px); background-size: 18px 18px; -webkit-mask-image: radial-gradient(ellipse 80% 92% at 72% 50%, #000 18%, transparent 80%); mask-image: radial-gradient(ellipse 80% 92% at 72% 50%, #000 18%, transparent 80%); animation: dots-drift 14s linear infinite; }
+  .head-fx::after { content: ''; position: absolute; left: 14%; right: 20%; top: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--dk-accent), transparent); animation: head-scan 4.8s ease-in-out infinite; }
+}
+@keyframes dots-drift { to { background-position: 18px 18px; } }
+@keyframes head-scan { 0% { top: 6%; opacity: 0; } 15% { opacity: .9; } 50% { top: 92%; opacity: .9; } 64% { opacity: 0; } 100% { top: 6%; opacity: 0; } }
+
+/* Scroll progress */
+.scroll-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: linear-gradient(90deg, var(--dk-accent), #F5E3C2); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; z-index: 2; box-shadow: 0 0 12px rgba(200,169,126,.6); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-fx *, .fx-marquee-track, .fx-spot::before, .fx-beam::after, .head-fx, .head-fx::after, .contact-orbit *, .fx-shimmer, .btn-primary::after { animation: none !important; transition: none !important; }
+  .fx-meteor { display: none; }
+  .fx-shimmer { background: none; -webkit-text-fill-color: currentColor; }
+}
+
 /* ---------- Responsive (per device) ---------- */
 /* Desktop-only wide bento bar */
 @media (min-width: 961px) {
@@ -792,6 +896,7 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
 
 <!-- Header -->
 <header class="site-header" id="header">
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <div class="container nav-wrap">
     <a href="#top" class="brand">
       <img src="assets/avatar.jpg" alt="G Hemanth" class="brand-avatar">
@@ -835,6 +940,14 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
 <main id="main-content">
   <!-- Hero -->
   <section class="hero" id="top">
+    <div class="hero-fx" aria-hidden="true">
+      <div class="fx-aurora a1"></div>
+      <div class="fx-aurora a2"></div>
+      <div class="fx-aurora a3"></div>
+      <div class="fx-grid"></div>
+      <div class="fx-meteors"></div>
+      <div class="fx-stars"></div>
+    </div>
     <div class="container hero-grid">
       <div>
         <div class="hero-label label hero-enter" style="--i:0">
@@ -842,7 +955,7 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
           B.E. CSE (AI &amp; ML) — Open for Internships &amp; Remote Roles
         </div>
 
-        <h1 class="hero-title hero-enter" style="--i:1">
+        <h1 class="hero-title hero-enter fx-shimmer" style="--i:1">
           G Hemanth.
           <span class="line-2">Software developer building real-world web systems.</span>
         </h1>
@@ -898,6 +1011,9 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
       </aside>
     </div>
   </section>
+
+  <!-- Marquee band (recreated 21st.dev Marquee) -->
+  <div class="fx-marquee" aria-hidden="true"><div class="fx-marquee-track"><div class="fx-marquee-group"><span class="fx-mq-item">SuperFlow</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item is-outline">AI Code Editor</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item">Agent Hijack Shield</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item is-outline">DOGFOOD 2026</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item">Aerolette Studio</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item is-outline">Student Monitoring</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item">Log Lens</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item is-outline">LLM Security</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item">FastAPI</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item is-outline">Next.js</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item">React</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item is-outline">Python</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item">TypeScript</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item is-outline">Vertex AI</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item">RAG Pipelines</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item is-outline">Docker</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item">PostgreSQL</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item is-outline">UI Design</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item">Brand Identity</span><span class="fx-mq-sep">&#10022;</span></div><div class="fx-marquee-group"><span class="fx-mq-item">SuperFlow</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item is-outline">AI Code Editor</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item">Agent Hijack Shield</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item is-outline">DOGFOOD 2026</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item">Aerolette Studio</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item is-outline">Student Monitoring</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item">Log Lens</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item is-outline">LLM Security</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item">FastAPI</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item is-outline">Next.js</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item">React</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item is-outline">Python</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item">TypeScript</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item is-outline">Vertex AI</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item">RAG Pipelines</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item is-outline">Docker</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item">PostgreSQL</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item is-outline">UI Design</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item">Brand Identity</span><span class="fx-mq-sep">&#10022;</span></div></div></div>
 
   <!-- Projects: user scrolls sideways -->
   <section class="showcase" id="projects" aria-labelledby="projects-title">
@@ -1344,6 +1460,7 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
         <div>
           <h2 class="section-title">About Me</h2>
           <p class="section-desc">My story, recognition, and credentials.</p>
+          <div class="head-fx" aria-hidden="true"></div>
         </div>
       </div>
 
@@ -1420,6 +1537,7 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
         <div>
           <h2 class="section-title">Technical Skills</h2>
           <p class="section-desc">Core computer science foundations paired with modern web, AI, and design tooling.</p>
+          <div class="head-fx" aria-hidden="true"></div>
         </div>
       </div>
 
@@ -1488,6 +1606,7 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
         <div>
           <h2 class="section-title">Experience &amp; Education</h2>
           <p class="section-desc">Work, leadership, academic milestones, and honors.</p>
+          <div class="head-fx" aria-hidden="true"></div>
         </div>
       </div>
 
@@ -1552,7 +1671,12 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
   <!-- Contact -->
   <section id="contact" style="border-top: 1px solid var(--dk-border);">
     <div class="container">
-      <div class="paper contact-panel">
+      <div class="paper contact-panel fx-beam">
+        <div class="contact-orbit" aria-hidden="true">
+          <div class="orbit-ring r1"><span class="orbit-dot"></span></div>
+          <div class="orbit-ring r2"><span class="orbit-dot"></span></div>
+          <div class="orbit-core">GH</div>
+        </div>
         <div class="contact-wrap" data-reveal>
           <div class="label">06 / Contact</div>
           <h2 class="contact-title">Let's connect.</h2>
@@ -1572,6 +1696,8 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
       </div>
     </div>
   </section>
+  <!-- Marquee band (recreated 21st.dev Marquee) -->
+  <div class="fx-marquee fx-marquee--alt" aria-hidden="true"><div class="fx-marquee-track"><div class="fx-marquee-group"><span class="fx-mq-item">Open to internships</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item is-outline">Remote roles</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item">Freelance work</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item is-outline">Full-stack web apps</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item">AI tools</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item is-outline">LLM security</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item">UI & brand design</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item is-outline">Say hello</span><span class="fx-mq-sep">&#10022;</span></div><div class="fx-marquee-group"><span class="fx-mq-item">Open to internships</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item is-outline">Remote roles</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item">Freelance work</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item is-outline">Full-stack web apps</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item">AI tools</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item is-outline">LLM security</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item">UI & brand design</span><span class="fx-mq-sep">&#10022;</span><span class="fx-mq-item is-outline">Say hello</span><span class="fx-mq-sep">&#10022;</span></div></div></div>
 </main>
 
 <!-- Footer -->
@@ -1722,6 +1848,58 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
       if (history.replaceState) history.replaceState(null, '', id);
     });
   });
+
+  /* ---------- 2D FX layer (21st.dev style) ---------- */
+  var progressEl = document.getElementById('scrollProgress');
+  function syncProgress() {
+    if (!progressEl) return;
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var y = window.scrollY || window.pageYOffset || 0;
+    var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+    progressEl.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+  }
+  window.addEventListener('resize', syncProgress, { passive: true });
+
+  document.querySelectorAll('.h-card, .bento-card, .timeline-card, .profile-card').forEach(function (el) {
+    el.classList.add('fx-spot');
+  });
+
+  if (!reduce) {
+    document.addEventListener('pointermove', function (e) {
+      var card = e.target && e.target.closest ? e.target.closest('.fx-spot') : null;
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, { passive: true });
+
+    var starBox = document.querySelector('.fx-stars');
+    if (starBox) {
+      for (var si = 0; si < 34; si++) {
+        var st = document.createElement('span');
+        st.className = 'fx-star';
+        st.style.left = (Math.random() * 100).toFixed(2) + '%';
+        st.style.top = (Math.random() * 100).toFixed(2) + '%';
+        st.style.setProperty('--s', (Math.random() * 2.2 + 1.2).toFixed(1) + 'px');
+        st.style.setProperty('--d', (Math.random() * 2.6 + 2).toFixed(2) + 's');
+        st.style.setProperty('--dl', (Math.random() * 3).toFixed(2) + 's');
+        starBox.appendChild(st);
+      }
+    }
+    var meteorBox = document.querySelector('.fx-meteors');
+    if (meteorBox) {
+      for (var mi = 0; mi < 5; mi++) {
+        var m = document.createElement('span');
+        m.className = 'fx-meteor';
+        m.style.left = (40 + Math.random() * 60).toFixed(2) + '%';
+        m.style.top = (Math.random() * 44).toFixed(2) + '%';
+        m.style.animationDelay = (mi * 1.9 + Math.random() * 1.2).toFixed(2) + 's';
+        m.style.animationDuration = (6.5 + Math.random() * 3.5).toFixed(2) + 's';
+        meteorBox.appendChild(m);
+      }
+    }
+  }
 
   /* ---------- Header: active nav link ---------- */
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-link, .mobile-nav-link'));
@@ -1908,8 +2086,8 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
   setupShowcase('websites');
   setupShowcase('projects');
 
-  if (lenis) lenis.on('scroll', syncNav);
-  else window.addEventListener('scroll', syncNav, { passive: true });
+  if (lenis) { lenis.on('scroll', syncNav); lenis.on('scroll', syncProgress); }
+  else { window.addEventListener('scroll', syncNav, { passive: true }); window.addEventListener('scroll', syncProgress, { passive: true }); }
   window.addEventListener('resize', function () { measureNav(); syncNav(); });
   window.addEventListener('load', function () { measureNav(); syncNav(); });
   if (document.fonts && document.fonts.ready) {
@@ -1917,6 +2095,7 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
   }
   measureNav();
   syncNav();
+  syncProgress();
 })();
 </script>
 
