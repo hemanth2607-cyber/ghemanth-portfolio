@@ -600,7 +600,7 @@ html.js [data-reveal="fade"].in > * { transform: none; }
 .hero .hero-grid { position: relative; z-index: 2; }
 .hero-fx { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
 .hero-fx > * { position: absolute; }
-.fx-stars, .fx-meteors { inset: 0; }
+.fx-meteors, .fx-net, .fx-pills { inset: 0; }
 
 /* Aurora Background */
 .fx-aurora { border-radius: 50%; filter: blur(90px); opacity: .55; }
@@ -612,12 +612,8 @@ html.js [data-reveal="fade"].in > * { transform: none; }
 @keyframes aurora-c { from { transform: translate3d(0,0,0) scale(.95); } to { transform: translate3d(6vw,-7vw,0) scale(1.2); } }
 
 /* Masked moving grid */
-.fx-grid { inset: 0; background-image: linear-gradient(rgba(242,240,235,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(242,240,235,.05) 1px, transparent 1px); background-size: 54px 54px; -webkit-mask-image: radial-gradient(ellipse 80% 74% at 50% 42%, #000 18%, transparent 78%); mask-image: radial-gradient(ellipse 80% 74% at 50% 42%, #000 18%, transparent 78%); animation: grid-pan 26s linear infinite; }
-@keyframes grid-pan { to { background-position: 54px 54px, 54px 54px; } }
 
 /* Sparkles */
-.fx-star { position: absolute; width: var(--s, 2px); height: var(--s, 2px); border-radius: 50%; background: #F2E6D2; opacity: .2; box-shadow: 0 0 6px 1px rgba(200,169,126,.55); animation: star-twinkle var(--d, 3.4s) ease-in-out var(--dl, 0s) infinite alternate; }
-@keyframes star-twinkle { from { opacity: .1; transform: scale(.75); } to { opacity: .95; transform: scale(1.3); } }
 
 /* Meteors */
 .fx-meteor { position: absolute; width: 150px; height: 1px; border-radius: 99px; background: linear-gradient(90deg, rgba(242,240,235,.8), rgba(200,169,126,.35) 42%, transparent); opacity: 0; animation: meteor-fall 7s linear infinite; }
@@ -697,6 +693,66 @@ html.js [data-reveal="fade"].in > * { transform: none; }
   .fx-shimmer { background: none; -webkit-text-fill-color: currentColor; }
 }
 
+
+/* ---------- Hero particle network + floating tech pills ---------- */
+.fx-net { width: 100%; height: 100%; display: block; }
+.fx-pill { position: absolute; display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; border: 1px solid rgba(200,169,126,.3); background: rgba(20,20,22,.62); color: rgba(242,240,235,.66); font-size: 11.5px; font-weight: 600; letter-spacing: .02em; white-space: nowrap; pointer-events: none; animation: pill-float var(--dur, 9s) ease-in-out var(--dl, 0s) infinite alternate; }
+.fx-pill i { font-style: normal; font-size: 8px; color: var(--dk-accent); }
+@keyframes pill-float {
+  from { transform: translate3d(0, 0, 0) rotate(var(--rot, -2deg)); }
+  to { transform: translate3d(var(--dx, 8px), var(--dy, -18px), 0) rotate(calc(var(--rot, -2deg) * -1)); }
+}
+
+/* ---------- About: stats + now building cards (fill under photo) ---------- */
+.about-stats { padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 18px; }
+.stat-num { display: block; font-size: 32px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; color: var(--text); font-variant-numeric: tabular-nums; }
+.stat-num .suffix { color: var(--accent); font-size: .62em; margin-left: 2px; }
+.stat-label { display: block; margin-top: 4px; font-size: 12.5px; color: var(--text-2); line-height: 1.35; }
+.stat-line { display: block; height: 3px; border-radius: 99px; background: rgba(242,240,235,.1); margin-top: 10px; overflow: hidden; }
+.stat-line i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--accent), #F0DDB8); transition: width 1.3s var(--e-travel) .15s; }
+.about-stats.in .stat-line i { width: var(--pct, 60%); }
+.about-now { padding: 22px; display: flex; flex-direction: column; gap: 8px; }
+.now-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.live-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: 8px; vertical-align: middle; animation: live-pulse 2s ease-out infinite; }
+@keyframes live-pulse { 0% { box-shadow: 0 0 0 0 rgba(200,169,126,.55); } 70% { box-shadow: 0 0 0 9px rgba(200,169,126,0); } 100% { box-shadow: 0 0 0 0 rgba(200,169,126,0); } }
+.now-eq { display: inline-flex; align-items: flex-end; gap: 3px; height: 14px; }
+.now-eq b { width: 3px; height: 40%; border-radius: 2px; background: var(--accent); animation: eq-bar 0.9s ease-in-out infinite alternate; }
+.now-eq b:nth-child(2) { animation-delay: .15s; }
+.now-eq b:nth-child(3) { animation-delay: .3s; }
+.now-eq b:nth-child(4) { animation-delay: .45s; }
+.now-eq b:nth-child(5) { animation-delay: .6s; }
+@keyframes eq-bar { from { height: 22%; } to { height: 100%; } }
+.now-title { font-size: clamp(20px, 1.7vw, 24px); font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
+.now-desc { font-size: 14px; line-height: 1.55; color: var(--text-2); max-width: none; }
+.now-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
+.now-tags .chip { font-size: 12px; padding: 4px 11px; }
+
+/* ---------- About rows: right tag pill ---------- */
+.about-row { grid-template-columns: 220px 1fr auto; }
+.about-tag { display: inline-flex; align-items: center; align-self: center; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: .02em; white-space: nowrap; }
+
+/* ---------- Experience: right side number + icon badge ---------- */
+.timeline-card { padding: 22px 26px; position: relative; padding-right: clamp(200px, 19vw, 240px); }
+.tl-side { position: absolute; right: clamp(24px, 3.4vw, 60px); top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: clamp(14px, 1.6vw, 24px); pointer-events: none; }
+.tl-num { font-size: clamp(54px, 6vw, 92px); font-weight: 800; line-height: .8; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1.2px rgba(21,21,21,.2); }
+.tl-badge { position: relative; width: clamp(58px, 5.2vw, 78px); height: clamp(58px, 5.2vw, 78px); border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--border); color: var(--accent); box-shadow: 0 12px 26px rgba(21,21,21,.09); }
+.tl-badge::before { content: ''; position: absolute; inset: -7px; border-radius: 50%; border: 1px dashed rgba(138,106,59,.45); animation: orbit-spin 18s linear infinite; }
+.tl-badge-icon { width: 26px; height: 26px; }
+
+@media (max-width: 960px) {
+  .tl-side { display: none; }
+  .timeline-card { padding-right: 26px; }
+  .about-side > .about-stats, .about-side > .about-now { grid-column: 1 / -1; }
+  .about-tag { justify-self: start; margin-top: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-net, .fx-pills { display: none; }
+  .fx-pill, .now-eq b, .live-dot, .tl-badge::before, .stat-line i { animation: none !important; transition: none !important; }
+  .about-stats .stat-line i { width: var(--pct, 60%); }
+}
+
 /* ---------- Responsive (per device) ---------- */
 /* Desktop-only wide bento bar */
 @media (min-width: 961px) {
@@ -773,7 +829,7 @@ html.js [data-reveal="fade"].in > * { transform: none; }
   .more-grid { grid-template-columns: 1fr; }
   .more-grid > .mini-card:last-child { grid-column: span 1; }
 
-  .about-side { grid-template-columns: 1fr; max-width: 260px; gap: 12px; }
+  .about-side { grid-template-columns: 1fr; max-width: none; gap: 12px; }
   .timeline { padding-left: 24px; gap: 14px; }
   .timeline-item::before { left: -30px; top: 22px; }
   .timeline-card { padding: 18px; }
@@ -944,9 +1000,9 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
       <div class="fx-aurora a1"></div>
       <div class="fx-aurora a2"></div>
       <div class="fx-aurora a3"></div>
-      <div class="fx-grid"></div>
+      <canvas class="fx-net" id="fxNet"></canvas>
       <div class="fx-meteors"></div>
-      <div class="fx-stars"></div>
+      <div class="fx-pills" id="fxPills"></div>
     </div>
     <div class="container hero-grid">
       <div>
@@ -1470,6 +1526,40 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
             <img src="assets/profile.jpg" alt="G Hemanth" class="about-photo" loading="lazy" decoding="async">
           </div>
           <p class="about-side-note">G Hemanth — Karur, Tamil Nadu. Building software that solves real problems.</p>
+          <div class="about-stats dark-card" aria-label="Key numbers">
+            <div class="label">By the numbers</div>
+            <div class="stat-grid">
+              <div class="stat">
+                <span class="stat-num"><span class="stat-val" data-count="5" data-pad="2">05</span></span>
+                <span class="stat-label">Projects built</span>
+                <span class="stat-line"><i style="--pct: 50%"></i></span>
+              </div>
+              <div class="stat">
+                <span class="stat-num"><span class="stat-val" data-count="10" data-pad="2">10</span></span>
+                <span class="stat-label">Websites made</span>
+                <span class="stat-line"><i style="--pct: 100%"></i></span>
+              </div>
+              <div class="stat">
+                <span class="stat-num"><span class="stat-val" data-count="5" data-pad="2">05</span></span>
+                <span class="stat-label">Certifications</span>
+                <span class="stat-line"><i style="--pct: 50%"></i></span>
+              </div>
+              <div class="stat">
+                <span class="stat-num"><span class="stat-val" data-count="95">95</span><span class="suffix">%</span></span>
+                <span class="stat-label">ML model accuracy</span>
+                <span class="stat-line"><i style="--pct: 95%"></i></span>
+              </div>
+            </div>
+          </div>
+          <div class="about-now dark-card">
+            <div class="now-head">
+              <div class="label"><span class="live-dot"></span>Currently building</div>
+              <span class="now-eq" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span>
+            </div>
+            <h3 class="now-title">SuperFlow</h3>
+            <p class="now-desc">AI-native code editor with a Python agent backend, preview-apply diffs and a credential vault.</p>
+            <div class="now-tags"><span class="chip">TypeScript</span><span class="chip">Electron</span><span class="chip">Python</span><span class="chip">FastAPI</span></div>
+          </div>
         </div>
 
         <div class="paper about-paper">
@@ -1488,40 +1578,49 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
             <div class="about-row">
               <h3>Best First Timer Award</h3>
               <p>YuvaBharathi Model United Nations (YBMUN), representing the Mexican Delegation.</p>
+            <span class="about-tag">MUN</span>
             </div>
             <div class="about-row">
               <h3>Best Orator Award</h3>
               <p>Talk Factory Club, awarded during SSLC (7th standard).</p>
+            <span class="about-tag">Public Speaking</span>
             </div>
             <div class="about-row">
               <h3>Smart India Hackathon</h3>
               <p>Built AEGIS-CYBER (SIH26184), a predictive cybercrime analytics console. Also presented technical papers at college.</p>
+            <span class="about-tag">Hackathon</span>
             </div>
             <div class="about-row">
               <h3>Founder @ Aerolette</h3>
               <p>Leading a web, app and software studio for small businesses.</p>
+            <span class="about-tag">Studio</span>
             </div>
 
             <div class="label about-sub">Certifications &amp; Badges</div>
             <div class="about-row">
               <h3>Vector Search and Embeddings</h3>
               <p>Google Cloud, Aug 2026 · ID 26354827. <a href="https://www.skills.google/public_profiles/d98cb724-cb34-48ea-ac5a-f9139024c495/badges/26354827" target="_blank" rel="noopener noreferrer">Verify credential ↗</a></p>
+            <span class="about-tag">Google Cloud</span>
             </div>
             <div class="about-row">
               <h3>Prompt Design in Vertex AI</h3>
               <p>Google Cloud skill badge, Jul 2026 · ID 25629294. <a href="https://www.credly.com/badges/49387322-795d-4c65-b209-5ff1d6e5502a/linked_in_profile" target="_blank" rel="noopener noreferrer">Verify on Credly ↗</a></p>
+            <span class="about-tag">Google Cloud</span>
             </div>
             <div class="about-row">
               <h3>AIGP: AI Privacy Engineering</h3>
               <p>Skillsoft, Jun 2026 · ID 186105511. <a href="https://skillsoft.digitalbadges.skillsoft.com/4c88d64f-ec48-4578-972b-61d273274cb2" target="_blank" rel="noopener noreferrer">Verify badge ↗</a></p>
+            <span class="about-tag">Skillsoft</span>
             </div>
             <div class="about-row">
               <h3>NexHack 2.0 National Round</h3>
               <p>NexVerse IITM hackathon certificate. <a href="assets/NexHack_Certificate_G_Hemanth.pdf" target="_blank" rel="noopener noreferrer">View certificate (PDF) ↗</a></p>
+            <span class="about-tag">IIT Madras</span>
             </div>
             <div class="about-row">
               <h3>Big Data Computing (Elite)</h3>
               <p>NPTEL / Swayam, IIT Kanpur, Aug–Oct 2026 · 72% (Roll No: NPTEL26CS189S357700321). <a href="assets/BigDataComputingNPTELCertificate.pdf" target="_blank" rel="noopener noreferrer">View certificate (PDF) ↗</a></p>
+            <span class="about-tag">NPTEL</span>
             </div>
           </div>
         </div>
@@ -1617,6 +1716,7 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
             <h3 class="timeline-title">Founder &amp; Technology Lead</h3>
             <div class="timeline-org">Aerolette — Web, App &amp; Software Studio</div>
             <p class="timeline-desc"><strong>Leading technology direction and product delivery.</strong> Aerolette designs and builds websites, apps and software for small businesses.</p>
+          <div class="tl-side" aria-hidden="true"><span class="tl-num">01</span><span class="tl-badge"><i data-lucide="rocket" class="tl-badge-icon"></i></span></div>
           </div>
         </div>
 
@@ -1626,6 +1726,7 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
             <h3 class="timeline-title">Machine Learning Intern</h3>
             <div class="timeline-org">CodeBind Technologies, Coimbatore</div>
             <p class="timeline-desc"><strong>Trained classification models to 95% accuracy</strong> with random forest decision trees. Built a crop prediction AI in Python with scikit-learn, cleaned and preprocessed 25,000+ agricultural data points with pandas and NumPy, and built a real-time inference pipeline for live crop recommendations.</p>
+          <div class="tl-side" aria-hidden="true"><span class="tl-num">02</span><span class="tl-badge"><i data-lucide="brain-circuit" class="tl-badge-icon"></i></span></div>
           </div>
         </div>
 
@@ -1635,6 +1736,7 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
             <h3 class="timeline-title">B.E. Computer Science &amp; Engineering (AI &amp; ML)</h3>
             <div class="timeline-org">V.S.B. Engineering College, Karur</div>
             <p class="timeline-desc"><strong>Currently pursuing</strong> (expected Aug 2029). CGPA 7.2 / 10 till 2nd semester. Took part in Smart India Hackathon and presented technical papers.</p>
+          <div class="tl-side" aria-hidden="true"><span class="tl-num">03</span><span class="tl-badge"><i data-lucide="graduation-cap" class="tl-badge-icon"></i></span></div>
           </div>
         </div>
 
@@ -1644,6 +1746,7 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
             <h3 class="timeline-title">Higher Secondary Certificate (HSC)</h3>
             <div class="timeline-org">National Model Senior Secondary School, Coimbatore</div>
             <p class="timeline-desc">Completed in May 2025 with 66%. Active in Model United Nations.</p>
+          <div class="tl-side" aria-hidden="true"><span class="tl-num">04</span><span class="tl-badge"><i data-lucide="book-open" class="tl-badge-icon"></i></span></div>
           </div>
         </div>
 
@@ -1653,6 +1756,7 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
             <h3 class="timeline-title">Secondary School Leaving Certificate (SSLC)</h3>
             <div class="timeline-org">Sri Ramakrishna Central School, Coimbatore</div>
             <p class="timeline-desc">Completed in May 2023 with 69.8%. Drummer, keyboard player, and singer.</p>
+          <div class="tl-side" aria-hidden="true"><span class="tl-num">05</span><span class="tl-badge"><i data-lucide="music" class="tl-badge-icon"></i></span></div>
           </div>
         </div>
 
@@ -1662,6 +1766,7 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
             <h3 class="timeline-title">Awards &amp; Public Speaking</h3>
             <div class="timeline-org">YBMUN • Talk Factory Club</div>
             <p class="timeline-desc"><strong>Best First Timer Award</strong> at YuvaBharathi Model United Nations (Mexican Delegation) and <strong>Best Orator Award</strong> at Talk Factory Club. Also a NexHack 2.0 national round participant and DOGFOOD 2026 builder.</p>
+          <div class="tl-side" aria-hidden="true"><span class="tl-num">06</span><span class="tl-badge"><i data-lucide="award" class="tl-badge-icon"></i></span></div>
           </div>
         </div>
       </div>
@@ -1874,19 +1979,6 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
       card.style.setProperty('--my', (e.clientY - r.top) + 'px');
     }, { passive: true });
 
-    var starBox = document.querySelector('.fx-stars');
-    if (starBox) {
-      for (var si = 0; si < 34; si++) {
-        var st = document.createElement('span');
-        st.className = 'fx-star';
-        st.style.left = (Math.random() * 100).toFixed(2) + '%';
-        st.style.top = (Math.random() * 100).toFixed(2) + '%';
-        st.style.setProperty('--s', (Math.random() * 2.2 + 1.2).toFixed(1) + 'px');
-        st.style.setProperty('--d', (Math.random() * 2.6 + 2).toFixed(2) + 's');
-        st.style.setProperty('--dl', (Math.random() * 3).toFixed(2) + 's');
-        starBox.appendChild(st);
-      }
-    }
     var meteorBox = document.querySelector('.fx-meteors');
     if (meteorBox) {
       for (var mi = 0; mi < 5; mi++) {
@@ -1899,6 +1991,116 @@ html.intro-lock, html.intro-lock body { overflow: hidden; }
         meteorBox.appendChild(m);
       }
     }
+  }
+
+  /* ---------- About: animated counters + bars ---------- */
+  var statsCard = document.querySelector('.about-stats');
+  if (statsCard) {
+    var cardCount = function (id) { return document.querySelectorAll('#' + id + ' .h-card').length; };
+    var certCount = Array.prototype.filter.call(document.querySelectorAll('.about-row'), function (r) {
+      return /verify|view certificate/i.test(r.textContent || '');
+    }).length;
+    var statVals = [cardCount('projects'), cardCount('websites'), certCount, 95];
+    var statNums = statsCard.querySelectorAll('.stat-val');
+    statNums.forEach(function (el, i) {
+      if (statVals[i]) el.setAttribute('data-count', String(statVals[i]));
+    });
+    function padNum(n, pad) { var t = String(Math.round(n)); while (t.length < pad) t = '0' + t; return t; }
+    function runCount(el) {
+      var target = parseFloat(el.getAttribute('data-count') || '0');
+      var pad = parseInt(el.getAttribute('data-pad') || '0', 10);
+      if (reduce) { el.textContent = padNum(target, pad); return; }
+      var t0 = performance.now(), dur = 1200;
+      function tick(now) {
+        var p = Math.min(1, (now - t0) / dur);
+        var e = 1 - Math.pow(1 - p, 3);
+        el.textContent = padNum(target * e, pad);
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+    function startStats() { statsCard.classList.add('in'); statNums.forEach(runCount); }
+    if ('IntersectionObserver' in window && !reduce) {
+      var statsObs = new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting) { startStats(); statsObs.disconnect(); }
+      }, { threshold: 0.25 });
+      statsObs.observe(statsCard);
+    } else { startStats(); }
+  }
+
+  /* ---------- Hero: particle network canvas ---------- */
+  var netCanvas = document.getElementById('fxNet');
+  if (netCanvas && !reduce) {
+    var heroEl = document.querySelector('.hero');
+    var nctx = netCanvas.getContext('2d');
+    var particles = [], netW = 0, netH = 0, netRaf = 0, netVisible = true;
+    function sizeNet() {
+      var r = heroEl.getBoundingClientRect();
+      netW = Math.max(1, r.width); netH = Math.max(1, r.height);
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      netCanvas.width = Math.round(netW * dpr); netCanvas.height = Math.round(netH * dpr);
+      nctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var target = Math.max(22, Math.min(54, Math.round(netW * netH / 26000)));
+      particles = [];
+      for (var i = 0; i < target; i++) {
+        particles.push({ x: Math.random() * netW, y: Math.random() * netH, vx: (Math.random() - .5) * .5, vy: (Math.random() - .5) * .5, r: Math.random() * 1.3 + 1.1 });
+      }
+    }
+    function drawNet() {
+      netRaf = 0;
+      if (!netVisible) return;
+      nctx.clearRect(0, 0, netW, netH);
+      var maxD = Math.min(150, netW * 0.11);
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < -10) p.x = netW + 10;
+        if (p.x > netW + 10) p.x = -10;
+        if (p.y < -10) p.y = netH + 10;
+        if (p.y > netH + 10) p.y = -10;
+        for (var j = i + 1; j < particles.length; j++) {
+          var q = particles[j], dx = p.x - q.x, dy = p.y - q.y, d = Math.sqrt(dx * dx + dy * dy);
+          if (d < maxD) {
+            nctx.strokeStyle = 'rgba(200,169,126,' + ((1 - d / maxD) * 0.3).toFixed(3) + ')';
+            nctx.lineWidth = 1;
+            nctx.beginPath(); nctx.moveTo(p.x, p.y); nctx.lineTo(q.x, q.y); nctx.stroke();
+          }
+        }
+        nctx.fillStyle = 'rgba(226,214,196,.75)';
+        nctx.beginPath(); nctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); nctx.fill();
+      }
+      netRaf = requestAnimationFrame(drawNet);
+    }
+    function startNet() { if (!netRaf && netVisible && !document.hidden) netRaf = requestAnimationFrame(drawNet); }
+    sizeNet(); startNet();
+    window.addEventListener('resize', sizeNet);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { netVisible = en[0].isIntersecting; if (netVisible) startNet(); }, { threshold: 0.02 }).observe(heroEl);
+    }
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) startNet(); });
+  }
+
+  /* ---------- Hero: floating tech pills ---------- */
+  var pillBox = document.getElementById('fxPills');
+  if (pillBox && !reduce) {
+    var pillTechs = ['Python', 'React', 'Next.js', 'FastAPI', 'TypeScript', 'Node.js', 'Vertex AI', 'Docker', 'PostgreSQL', 'SQLite', 'RAG', 'Tailwind'];
+    var pillSlots = [];
+    for (var pi = 0; pi < 10; pi++) pillSlots.push({ x: +(3 + pi * 9.5).toFixed(2), b: '30px' });
+    pillSlots.push({ x: 63.5, t: '24%' }, { x: 60, t: '56%' });
+    pillTechs.forEach(function (t, i) {
+      var sl = pillSlots[i % pillSlots.length];
+      var el = document.createElement('span');
+      el.className = 'fx-pill';
+      el.innerHTML = '<i>&#9670;</i>' + t;
+      el.style.left = sl.x + '%';
+      if (sl.b !== undefined) el.style.bottom = sl.b; else el.style.top = sl.t;
+      el.style.setProperty('--dur', (7 + (i % 5) * 1.3).toFixed(1) + 's');
+      el.style.setProperty('--dl', (-(i % 6) * 1.1).toFixed(1) + 's');
+      el.style.setProperty('--dx', ((i % 2 ? 1 : -1) * (6 + (i % 4) * 3)) + 'px');
+      el.style.setProperty('--dy', (-(8 + (i % 3) * 3)) + 'px');
+      el.style.setProperty('--rot', (i % 2 ? 2 : -2) + 'deg');
+      pillBox.appendChild(el);
+    });
   }
 
   /* ---------- Header: active nav link ---------- */
