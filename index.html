@@ -79,7 +79,7 @@ p { max-width: 65ch; }
 ::-webkit-scrollbar-track { background: var(--dk-bg); }
 ::-webkit-scrollbar-thumb { background: var(--dk-border); border-radius: 99px; border: 2px solid var(--dk-bg); }
 
-.container { max-width: 1120px; margin: 0 auto; padding: 0 32px; padding-left: max(32px, env(safe-area-inset-left)); padding-right: max(32px, env(safe-area-inset-right)); }
+.container { width: 100%; max-width: none; margin: 0 auto; padding: 0 clamp(24px, 3.6vw, 72px); padding-left: max(clamp(24px, 3.6vw, 72px), env(safe-area-inset-left)); padding-right: max(clamp(24px, 3.6vw, 72px), env(safe-area-inset-right)); }
 
 .skip-link {
   position: fixed;
@@ -237,7 +237,7 @@ p { max-width: 65ch; }
 /* ---------- Sections ---------- */
 main { overflow-x: clip; }
 main > section { padding: clamp(56px, 6.5vw, 88px) 0; position: relative; scroll-margin-top: 84px; }
-.section-head { display: grid; grid-template-columns: 240px 1fr; gap: 28px; margin-bottom: 40px; }
+.section-head { display: grid; grid-template-columns: clamp(220px, 19vw, 340px) 1fr; gap: 28px; margin-bottom: 40px; }
 .section-head .label { padding-top: 10px; }
 .section-title {
   font-size: clamp(32px, 4.4vw, 48px);
@@ -290,7 +290,7 @@ html.js [data-reveal="fade"].in > * { transform: none; }
 
 /* ---------- Hero ---------- */
 .hero { padding-top: clamp(104px, 11vh, 136px) !important; padding-bottom: clamp(56px, 7vw, 88px) !important; }
-.hero-grid { display: grid; grid-template-columns: 1fr 348px; gap: 52px; align-items: center; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) clamp(348px, 25vw, 460px); gap: clamp(40px, 4vw, 80px); align-items: center; }
 .hero-label { display: inline-flex; align-items: center; gap: 10px; color: var(--dk-text-2); margin-bottom: 28px; }
 .hero-label .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--dk-accent); }
 .hero-title {
@@ -404,7 +404,7 @@ html.js [data-reveal="fade"].in > * { transform: none; }
 .h-scroll.is-dragging { cursor: grabbing; user-select: none; }
 
 .h-track {
-  --edge: max(32px, calc((100vw - 1120px) / 2 + 32px));
+  --edge: clamp(24px, 3.6vw, 72px);
   display: flex;
   align-items: stretch;
   gap: 24px;
@@ -483,7 +483,7 @@ html.js [data-reveal="fade"].in > * { transform: none; }
 .mini-card .text-link { color: var(--dk-accent); font-size: 13.5px; }
 
 /* ---------- About ---------- */
-.about-grid { display: grid; grid-template-columns: 300px 1fr; gap: 44px; align-items: start; }
+.about-grid { display: grid; grid-template-columns: clamp(300px, 22vw, 400px) 1fr; gap: clamp(36px, 3.4vw, 64px); align-items: start; }
 .about-side { display: flex; flex-direction: column; gap: 14px; }
 .photo-card { overflow: hidden; padding: 0; }
 .about-photo { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: center top; }
