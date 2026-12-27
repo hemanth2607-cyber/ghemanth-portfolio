@@ -7,7 +7,7 @@
 <meta name="description" content="Portfolio of G Hemanth — B.E. CSE (AI &amp; ML) student at V.S.B. Engineering College, Karur and founder of Aerolette. Full-stack web apps, AI tools, and secure systems.">
 <meta name="author" content="G Hemanth">
 <link rel="icon" type="image/jpeg" href="assets/avatar.jpg">
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js', 'intro-lock');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -257,12 +257,12 @@ main > section { padding: clamp(56px, 6.5vw, 88px) 0; position: relative; scroll
   from { opacity: 0; transform: translateX(56px); }
   to { opacity: 1; transform: translateX(0); }
 }
-html.js .hero-enter {
+html.js.is-ready .hero-enter {
   opacity: 0;
   animation: enter-left 1.2s var(--e-travel) forwards;
   animation-delay: calc(var(--i, 0) * 90ms + 120ms);
 }
-html.js .hero-enter-right {
+html.js.is-ready .hero-enter-right {
   opacity: 0;
   animation: enter-right 1.25s var(--e-travel) forwards;
   animation-delay: 420ms;
@@ -694,6 +694,80 @@ html.js [data-reveal="fade"].in > * { transform: none; }
   .nav-actions .btn-sm { padding: 8px 12px; font-size: 13px; }
 }
 
+/* ---------- Opening loader: photo circle that opens onto the site ---------- */
+@property --hole { syntax: '<length>'; inherits: false; initial-value: 0px; }
+.intro { --intro-size: clamp(170px, 26vmin, 240px); display: none; }
+html.js .intro {
+  display: grid;
+  place-items: center;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  overflow: hidden;
+}
+html.intro-lock, html.intro-lock body { overflow: hidden; }
+.intro-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--dk-bg);
+  --hole: calc(var(--intro-size) / 2 - 2px);
+  -webkit-mask-image: radial-gradient(circle var(--hole) at 50% 50%, transparent calc(100% - 1px), #000 100%);
+  mask-image: radial-gradient(circle var(--hole) at 50% 50%, transparent calc(100% - 1px), #000 100%);
+  transition: --hole 1.15s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.intro-core {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.intro-halo {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(var(--intro-size) + 34px);
+  height: calc(var(--intro-size) + 34px);
+  margin-top: -17px;
+  margin-left: calc((var(--intro-size) + 34px) / -2);
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: var(--dk-accent);
+  border-right-color: rgba(200, 169, 126, 0.28);
+  animation: intro-spin 1.15s linear infinite;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+@keyframes intro-spin { to { transform: rotate(360deg); } }
+.intro-photo {
+  width: var(--intro-size);
+  height: var(--intro-size);
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(200, 169, 126, 0.9);
+  background: var(--dk-surface);
+  box-shadow: 0 0 0 10px rgba(200, 169, 126, 0.07), 0 30px 70px rgba(0, 0, 0, 0.65);
+  transition: transform 0.6s var(--e-travel), opacity 0.45s ease;
+}
+.intro-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+.intro-name {
+  position: absolute;
+  top: calc(100% + 30px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--dk-text-2);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.intro.is-open .intro-backdrop { --hole: 85vmax; }
+.intro.is-open .intro-halo { opacity: 0; animation: none; }
+.intro.is-open .intro-photo { transform: scale(0.62); opacity: 0; }
+.intro.is-open .intro-name { opacity: 0; transform: translateX(-50%) translateY(8px); }
+.intro.is-open { pointer-events: none; }
+
 @media (prefers-reduced-motion: reduce) {
   html.js .hero-enter, html.js .hero-enter-right { opacity: 1 !important; animation: none !important; }
   html.js [data-reveal] > * { opacity: 1 !important; transform: none !important; transition: none !important; }
@@ -703,6 +777,18 @@ html.js [data-reveal="fade"].in > * { transform: none; }
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to content</a>
+
+<!-- Opening loader: photo circle that opens onto the site -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-backdrop"></div>
+  <div class="intro-core">
+    <span class="intro-halo"></span>
+    <div class="intro-photo">
+      <img src="assets/avatar.jpg" alt="G Hemanth" width="240" height="240">
+    </div>
+    <div class="intro-name">G Hemanth</div>
+  </div>
+</div>
 
 <!-- Header -->
 <header class="site-header" id="header">
@@ -1514,11 +1600,54 @@ html.js [data-reveal="fade"].in > * { transform: none; }
   var lenis = null;
   if (window.Lenis && !reduce) {
     lenis = new Lenis({ lerp: 0.19, wheelMultiplier: 1, smoothWheel: true, syncTouch: false });
+    lenis.stop();
     function raf(time) {
       lenis.raf(time);
       window.requestAnimationFrame(raf);
     }
     window.requestAnimationFrame(raf);
+  }
+
+  /* ---------- Opening loader: photo circle opens onto the site ---------- */
+  var introEl = document.getElementById('intro');
+  var introStarted = Date.now();
+  var introSafety = null;
+
+  function revealSite() {
+    if (introSafety) { clearTimeout(introSafety); introSafety = null; }
+    if (introEl && introEl.classList.contains('is-open')) return;
+    document.documentElement.classList.remove('intro-lock');
+    document.documentElement.classList.add('is-ready');
+    if (!introEl) {
+      if (lenis) lenis.start();
+      return;
+    }
+    introEl.classList.add('is-open');
+    if (window.dispatchEvent) window.dispatchEvent(new Event('resize'));
+    if (lenis) lenis.start();
+    setTimeout(function () {
+      if (introEl && introEl.parentNode) introEl.parentNode.removeChild(introEl);
+      window.dispatchEvent(new Event('resize'));
+    }, 1300);
+  }
+
+  if (introEl) {
+    if (reduce) {
+      revealSite();
+    } else {
+      var introWaiting = true;
+      var openIntro = function () {
+        if (!introWaiting) return;
+        introWaiting = false;
+        var wait = Math.max(0, 1600 - (Date.now() - introStarted));
+        setTimeout(revealSite, wait);
+      };
+      if (document.readyState === 'complete') openIntro();
+      else window.addEventListener('load', openIntro);
+      introSafety = setTimeout(revealSite, 5000);
+    }
+  } else {
+    revealSite();
   }
 
   /* ---------- Mobile navigation drawer ---------- */
